@@ -28,6 +28,10 @@ class ParseLineTests(unittest.TestCase):
         self.assertEqual(record.method, "GET")
         self.assertEqual(record.path, "/a")
 
+    def test_rejects_malformed_absolute_url_without_raising(self):
+        line = '192.0.2.10 - - [10/Oct/2026:13:55:36 +0000] "GET http://[::1 HTTP/1.1" 400 12'
+        self.assertIsNone(parse_line(line))
+
     def test_handles_missing_request_line(self):
         line = '192.0.2.11 - - [10/Oct/2026:13:55:36 +0000] "-" 200 12'
         record = parse_line(line)
@@ -40,6 +44,14 @@ class ParseLineTests(unittest.TestCase):
 
 
 class AnalyzeLinesTests(unittest.TestCase):
+    def test_malformed_request_target_is_counted_as_unrecognized(self):
+        bad_target = '192.0.2.10 - - [10/Oct/2026:13:55:36 +0000] "GET http://[::1 HTTP/1.1" 400 12'
+        report = analyze_lines([SAMPLE, bad_target])
+
+        self.assertEqual(report["total_lines"], 2)
+        self.assertEqual(report["parsed_records"], 1)
+        self.assertEqual(report["malformed_lines"], 1)
+
     def test_counts_statuses_classes_paths_methods_and_thresholded_failures(self):
         lines = [SAMPLE] * 3 + [
             SAMPLE.replace("192.0.2.10", "198.51.100.5").replace("POST /login?next=%2Fhome HTTP/1.1", "GET / HTTP/1.1").replace("401 128", "200 512"),

@@ -46,7 +46,10 @@ def parse_line(line: str) -> LogRecord | None:
     if len(request_parts) >= 2 and request_parts[0] != "-":
         method = request_parts[0].upper()
         raw_target = request_parts[1]
-        path = urlsplit(raw_target).path or "/"
+        try:
+            path = urlsplit(raw_target).path or "/"
+        except ValueError:
+            return None
 
     return LogRecord(
         ip=match.group("ip"),

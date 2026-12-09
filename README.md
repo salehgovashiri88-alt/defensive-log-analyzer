@@ -71,9 +71,9 @@ GitHub Actions runs the tests on Python 3.10–3.13 for pushes and pull requests
 
 ## What it does and does not do | قابلیت‌ها و محدودیت‌ها
 
-The analyzer parses Common/Combined Log Format records. It summarizes response codes, request methods, paths, client IP counts, and repeated authentication failures. Query strings are removed from the ranked path list to reduce accidental disclosure of tokens or personal values.
+The analyzer parses Common/Combined Log Format records. It summarizes response codes, request methods, paths, client IP counts, and repeated authentication failures. Query strings are removed from the ranked path list to reduce accidental disclosure of tokens or personal values. Malformed request targets are counted as unrecognized lines instead of stopping the report.
 
-تحلیل‌گر رکوردهای قالب Common/Combined را می‌خواند و کد پاسخ، روش HTTP، مسیر، تعداد درخواست هر IP و خطاهای تکراری احراز هویت را خلاصه می‌کند. رشتهٔ query از فهرست مسیرها حذف می‌شود تا احتمال نمایش ناخواستهٔ token یا دادهٔ شخصی کمتر شود.
+تحلیل‌گر رکوردهای قالب Common/Combined را می‌خواند و کد پاسخ، روش HTTP، مسیر، تعداد درخواست هر IP و خطاهای تکراری احراز هویت را خلاصه می‌کند. رشتهٔ query از فهرست مسیرها حذف می‌شود تا احتمال نمایش ناخواستهٔ token یا دادهٔ شخصی کمتر شود. هدف‌های درخواستِ نامعتبر به‌عنوان خط ناشناخته شمرده می‌شوند و باعث توقف گزارش نمی‌شوند.
 
 It does not connect to hosts, block traffic, identify a person, or prove that an attack occurred. Legitimate users can receive 401/403 responses, so findings need context and human review. The tool reads the input file locally and does not upload it.
 
